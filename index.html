@@ -46,7 +46,10 @@
   find('input').oninput = () => { find('output').textContent = ''; };
   find('form').onsubmit = event => {
     event.preventDefault();
-    find('output').textContent = find('bdi').textContent + ' · × ' + find('input').valueAsNumber;
+    const quantity = find('input').valueAsNumber;
+    find('output').textContent = '';
+    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99999) return;
+    find('output').textContent = find('bdi').textContent + ' × ' + quantity;
   };
   translate();
 </script>
