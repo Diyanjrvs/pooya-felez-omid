@@ -1,7 +1,7 @@
 # Pooya Felez Omid
 **Industrial supply · Multilingual website and B2B inquiries**
 
-[Project board](https://github.com/users/Diyanjrvs/projects/1) · [Implementation notes](https://github.com/Diyanjrvs/pooya-felez-omid/issues/1) · [Diyan Manouchehri](https://github.com/Diyanjrvs)
+**[Preview a quote ↗](https://diyanjrvs.github.io/duora-studio/#quote)** · [استعلام چهارزبانه](https://diyanjrvs.github.io/duora-studio/#quote) · [Project board](https://github.com/users/Diyanjrvs/projects/1) · [Implementation notes](https://github.com/Diyanjrvs/pooya-felez-omid/issues/1) · [Diyan Manouchehri](https://github.com/Diyanjrvs)
 
 [![Industrial catalog and quotation website](https://raw.githubusercontent.com/Diyanjrvs/Diyanjrvs/main/assets/pfo.jpg)](https://pfomid.com/)
 
