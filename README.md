@@ -7,6 +7,27 @@
 
 [Live website](https://pfomid.com/) · [Design walkthrough](https://duoradesign.com/work/pooya-felez-omid.html)
 
+## My role · Diyan Manouchehri
+
+<a href="https://github.com/topics/html"><img src="https://raw.githubusercontent.com/github/explore/main/topics/html/html.png" width="32" height="32" alt="html" title="html"></a> &nbsp; <a href="https://github.com/topics/css"><img src="https://raw.githubusercontent.com/github/explore/main/topics/css/css.png" width="32" height="32" alt="css" title="css"></a> &nbsp; <a href="https://github.com/topics/javascript"><img src="https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" width="32" height="32" alt="javascript" title="javascript"></a> &nbsp; <a href="https://github.com/topics/php"><img src="https://raw.githubusercontent.com/github/explore/main/topics/php/php.png" width="32" height="32" alt="php" title="php"></a> &nbsp; <a href="https://github.com/topics/python"><img src="https://raw.githubusercontent.com/github/explore/main/topics/python/python.png" width="32" height="32" alt="python" title="python"></a> &nbsp; <a href="https://github.com/topics/bash"><img src="https://raw.githubusercontent.com/github/explore/main/topics/bash/bash.png" width="32" height="32" alt="bash" title="bash"></a> &nbsp; <a href="https://github.com/topics/nodejs"><img src="https://raw.githubusercontent.com/github/explore/main/topics/nodejs/nodejs.png" width="32" height="32" alt="nodejs" title="nodejs"></a> &nbsp; <a href="https://github.com/topics/git"><img src="https://raw.githubusercontent.com/github/explore/main/topics/git/git.png" width="32" height="32" alt="git" title="git"></a>
+
+I organized the site around three tasks. A buyer can find a material, send a technical request or review documentation. A supplier has a separate registration route. I defined those paths and worked across the interface, form processing and deployment.
+
+| Area | My contribution |
+| --- | --- |
+| HTML & CSS | Built a 48-page release across Persian, English, Arabic and Kurdish. Adapted navigation, product pages, catalogs and forms for both reading directions. |
+| JavaScript | Developed interactive product navigation, a Leaflet trade map, local clocks, supplier attachments and voice notes using browser audio recording. |
+| PHP | Connected RFQs and supplier forms to input checks, upload validation, spam controls and email delivery. |
+| Technical SEO | Added canonical URLs, language alternates, JSON-LD, an XML sitemap and crawler instructions. |
+| Python, Bash & GitHub Actions | Used Python to check site files and Bash to prepare cPanel packages. The repository workflow also checks PHP syntax. These tools run during development and release. |
+| Node.js | Tested the public preview with 32 language and quantity combinations. |
+
+**Explore the code** · [Layout](style.css) · [Language switching](preview.js) · [Tests](preview.test.mjs) · [PHP quote line](rfq.php)
+
+Run `php rfq.php` with PHP 8 for an offline example of a validated quote line. The four-language demo uses sample values and has no access to the live inbox.
+
+<p dir="rtl">برای پویا فلز امید از طراحی صفحات چهارزبانه، کاتالوگ، نقشه و ساعت بازارها تا استعلام، ثبت تأمین‌کننده، پیوست و پیام صوتی کار کردم. بررسی فایل‌ها، سئوی فنی و آماده‌سازی نسخه قابل نصب روی هاست هم بخشی از کار بود.</p>
+
 ## A catalog for buyers and suppliers
 
 A buyer needs a price for a particular material. A supplier wants to introduce a company and its documents. I separated those journeys so each visitor reaches a form that asks relevant questions.
@@ -22,7 +43,7 @@ I designed the catalog and inquiry flow for Persian, English, Arabic and Kurdish
 
 ## Try the interface
 
-Open [index.html](index.html) locally. Switch between four languages, change the quantity and preview the request. This standalone HTML and JavaScript example keeps all input in the browser. The production backend stays private.
+Keep [style.css](style.css) and [preview.js](preview.js) beside [index.html](index.html) and open it locally. Switch between four languages, change the quantity and preview the request. This standalone HTML and JavaScript example keeps all input in the browser. The production backend stays private.
 
 ## Inside the RFQ preview
 

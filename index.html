@@ -3,15 +3,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>PFO | RFQ preview</title>
-<style>
-  body { margin: 0; background: #f3f2ed; color: #172534; font: 1.1rem/1.6 system-ui }
-  main { max-width: 32rem; margin: 6vh auto; padding: 6%; background: white; border-top: 5px solid #ae8443 }
-  h1 { font-size: 1.7rem }
-  select, input, button { font: inherit; border: 1px solid #ae8443; padding: .5rem; border-radius: .3rem }
-  input { width: 6rem }
-  button { display: block; margin-block: 1.3rem; background: #172534; color: white; cursor: pointer }
-  output { display: block; overflow-wrap: anywhere }
-</style>
+<link rel="stylesheet" href="style.css">
 <main>
   <select aria-label="Language" dir="ltr">
     <option value="en">English</option><option value="fa">فارسی</option>
@@ -26,31 +18,5 @@
     <output dir="ltr" aria-live="polite"></output>
   </form>
 </main>
-<script>
-  const translations = {
-    en: ['Request a quote', 'Pipe', 'Quantity', 'Preview'],
-    fa: ['استعلام قیمت', 'لوله', 'تعداد', 'پیش‌نمایش'],
-    ar: ['طلب عرض سعر', 'أنبوب', 'الكمية', 'معاينة'],
-    ckb: ['داواکاریی نرخ', 'بۆری', 'ژمارە', 'پێشبینین']
-  };
-  const find = selector => document.querySelector(selector);
-  function translate() {
-    const locale = find('select').value;
-    document.documentElement.lang = locale;
-    document.documentElement.dir = locale === 'en' ? 'ltr' : 'rtl';
-    ['h1','span','label','button'].forEach((tag, i) => {
-      find(tag).textContent = translations[locale][i];
-    });
-  }
-  find('select').onchange = translate;
-  find('input').oninput = () => { find('output').textContent = ''; };
-  find('form').onsubmit = event => {
-    event.preventDefault();
-    const quantity = find('input').valueAsNumber;
-    find('output').textContent = '';
-    if (!Number.isInteger(quantity) || quantity < 1 || quantity > 99999) return;
-    find('output').textContent = find('bdi').textContent + ' × ' + quantity;
-  };
-  translate();
-</script>
+<script src="preview.js"></script>
 </html>

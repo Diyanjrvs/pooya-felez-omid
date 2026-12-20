@@ -1,0 +1,7 @@
+body { margin: 0; background: #f3f2ed; color: #172534; font: 1.1rem/1.6 system-ui }
+main { max-width: 32rem; margin: 6vh auto; padding: 6%; background: white; border-top: 5px solid #ae8443 }
+h1 { font-size: 1.7rem }
+select, input, button { font: inherit; border: 1px solid #ae8443; padding: .5rem; border-radius: .3rem }
+input { width: 6rem }
+button { display: block; margin-block: 1.3rem; background: #172534; color: white; cursor: pointer }
+output { display: block; overflow-wrap: anywhere }
