@@ -7,6 +7,24 @@
 
 [Live website](https://pfomid.com/) · [Design walkthrough](https://duoradesign.com/work/pooya-felez-omid.html)
 
+## December 2026 · Product search and procurement guides
+
+[Search the product directory](https://pfomid.com/en/knowledge/index.html#range) · [دانشنامه فارسی](https://pfomid.com/knowledge/index.html) · [العربية](https://pfomid.com/ar/knowledge/index.html) · [کوردی](https://pfomid.com/ku/knowledge/index.html)
+
+I grouped products by family so buyers can move from a material or grade to an enquiry. Each language includes 21 product pages and five guides.
+
+| Buying decision | Guide |
+| --- | --- |
+| Specify pipe for an enquiry | [Steel pipes](https://pfomid.com/en/knowledge/steel-pipes.html) |
+| Compare plate requirements | [Steel plates](https://pfomid.com/en/knowledge/steel-plates.html) |
+| Identify a connection | [Flanges and fittings](https://pfomid.com/en/knowledge/flanges-fittings.html) |
+| Review inspection documents | [Mill test certificates](https://pfomid.com/en/knowledge/mill-test-certificate.html) |
+| Plan regional purchasing | [Iran and Iraq](https://pfomid.com/en/knowledge/steel-iran-iraq.html) |
+
+I converted the logo and two section backgrounds to WebP, reducing their combined file size from 5.56 MB to 0.40 MB. The update also versions styles and scripts for browser caching and defers the map library.
+
+<p dir="rtl">در نسخهٔ جدید، خریدار می‌تواند بین گروه‌های کالا جست‌وجو کند، راهنمای فنی مرتبط را بخواند و برای همان کالا استعلام بفرستد. این مسیر به فارسی، انگلیسی، عربی و کردی در دسترس است.</p>
+
 ## My role · Diyan Manouchehri
 
 <a href="https://github.com/topics/html"><img src="https://raw.githubusercontent.com/github/explore/main/topics/html/html.png" width="32" height="32" alt="html" title="html"></a> &nbsp; <a href="https://github.com/topics/css"><img src="https://raw.githubusercontent.com/github/explore/main/topics/css/css.png" width="32" height="32" alt="css" title="css"></a> &nbsp; <a href="https://github.com/topics/javascript"><img src="https://raw.githubusercontent.com/github/explore/main/topics/javascript/javascript.png" width="32" height="32" alt="javascript" title="javascript"></a> &nbsp; <a href="https://github.com/topics/php"><img src="https://raw.githubusercontent.com/github/explore/main/topics/php/php.png" width="32" height="32" alt="php" title="php"></a> &nbsp; <a href="https://github.com/topics/python"><img src="https://raw.githubusercontent.com/github/explore/main/topics/python/python.png" width="32" height="32" alt="python" title="python"></a> &nbsp; <a href="https://github.com/topics/bash"><img src="https://raw.githubusercontent.com/github/explore/main/topics/bash/bash.png" width="32" height="32" alt="bash" title="bash"></a> &nbsp; <a href="https://github.com/topics/nodejs"><img src="https://raw.githubusercontent.com/github/explore/main/topics/nodejs/nodejs.png" width="32" height="32" alt="nodejs" title="nodejs"></a> &nbsp; <a href="https://github.com/topics/git"><img src="https://raw.githubusercontent.com/github/explore/main/topics/git/git.png" width="32" height="32" alt="git" title="git"></a>
