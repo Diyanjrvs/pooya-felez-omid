@@ -9,6 +9,21 @@
 
 [Live website](https://pfomid.com/) · [Design walkthrough](https://duoradesign.com/work/pooya-felez-omid.html)
 
+## Does the pipe specification survive a language switch?
+
+Enter **23** and preview the quote. Switch to فارسی, العربية or کوردی. The form changes direction while the outside diameter stays before the wall thickness. Change the quantity and the old preview clears.
+
+[Browser test](browser.test.mjs) · [Test runs and screenshots](https://github.com/Diyanjrvs/pooya-felez-omid/actions/workflows/checks.yml)
+
+The browser test measures the rendered positions of `60.3` and `3.91` in both the label and the result at 390 and 1440 CSS pixels. It also checks for horizontal overflow. Each successful run saves eight screenshots for 14 days.
+
+With Chrome and Node.js 22 installed, run the following from the repository root.
+
+```sh
+npm install --no-save --ignore-scripts playwright-core@1.56.1
+node browser.test.mjs
+```
+
 ## December 2026 · Product search and procurement guides
 
 [Search the product directory](https://pfomid.com/en/knowledge/index.html#range) · [دانشنامه فارسی](https://pfomid.com/knowledge/index.html) · [العربية](https://pfomid.com/ar/knowledge/index.html) · [کوردی](https://pfomid.com/ku/knowledge/index.html)

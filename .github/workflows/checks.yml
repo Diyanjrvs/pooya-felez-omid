@@ -16,3 +16,13 @@ jobs:
           node preview.test.mjs
           php -l rfq.php
           php rfq.php
+      - name: Check dimensions in Chrome
+        run: |
+          npm install --no-save --ignore-scripts --no-audit --no-fund playwright-core@1.56.1
+          node browser.test.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: rfq-browser-screenshots
+          path: screenshots/*.png
+          if-no-files-found: error
+          retention-days: 14
