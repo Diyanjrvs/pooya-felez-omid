@@ -2,6 +2,8 @@
 
 ## 2026-12-26
 
+- Check rendered pipe dimensions in Chrome across four languages and two viewport widths. Save screenshots for review.
+
 - Added GitHub Actions checks and documented how to reproduce them locally.
 - Documented the manual review for this example.
 
