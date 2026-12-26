@@ -1,4 +1,6 @@
 # Pooya Felez Omid
+
+[![Example checks](https://github.com/Diyanjrvs/pooya-felez-omid/actions/workflows/checks.yml/badge.svg)](https://github.com/Diyanjrvs/pooya-felez-omid/actions/workflows/checks.yml) · [Run locally](#run-locally) · [Changes](CHANGELOG.md) · [Contributing](CONTRIBUTING.md)
 **Industrial supply · Multilingual website and B2B inquiries**
 
 **[Preview a quote ↗](https://diyanjrvs.github.io/duora-studio/#quote)** · [استعلام چهارزبانه](https://diyanjrvs.github.io/duora-studio/#quote) · [Project board](https://github.com/users/Diyanjrvs/projects/1) · [Implementation notes](https://github.com/Diyanjrvs/pooya-felez-omid/issues/1) · [Diyan Manouchehri](https://github.com/Diyanjrvs)
@@ -81,3 +83,15 @@ For a visual check, enter 23, preview the line and switch to Persian. Read the g
 The live site supports detailed quote requests and partner registration. This example only previews a single line and sends no data.
 
 <p dir="rtl">برای پویا فلز امید سایت چهارزبانه طراحی و پیاده‌سازی کردم. مسیر استعلام خریدار را از ثبت اطلاعات تأمین‌کننده جدا کردم تا مشخصات فنی هر درخواست برای تیم فروش روشن باشد.</p>
+
+## Run locally
+
+From a clean checkout, use Node.js 22 and PHP 8.2+. The commands use the standard libraries and sample inputs.
+
+```sh
+node preview.test.mjs
+php -l rfq.php
+php rfq.php
+```
+
+**Manual check** · Enter 23, switch from English to Persian and check that the grade and dimensions retain their order. Clear the quantity and verify that the previous result disappears.
