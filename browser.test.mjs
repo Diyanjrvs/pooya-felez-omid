@@ -37,8 +37,23 @@ try {
       await page.screenshot({path: 'screenshots/' + lang + '-' + width + '.png'});
       console.log(lang, width, 'passed');
     }
-    await quantity.fill('24');
-    assert.equal(await page.locator('output').textContent(), '');
+    // Exercise native validation and keyboard submission in both directions.
+    const preview = page.locator('output');
+    for (const lang of ['ckb', 'ar', 'fa', 'en']) {
+      await page.locator('select').selectOption(lang);
+      for (const [value, flag] of [
+        ['', 'valueMissing'], ['0', 'rangeUnderflow'], ['1.5', 'stepMismatch'],
+        ['100000', 'rangeOverflow'], ['1', 'valid'], ['99999', 'valid']
+      ]) {
+        const context = `${lang} at ${width}px, quantity "${value}"`;
+        await quantity.fill(value);
+        assert.equal(await preview.textContent(), '', 'Stale preview: ' + context);
+        assert.equal(await quantity.evaluate((el, key) => el.validity[key], flag), true, context);
+        await quantity.press('Enter');
+        const expected = flag === 'valid' ? 'ASTM A106 Gr. B · 60.3 × 3.91 mm × ' + value : '';
+        assert.equal(await preview.textContent(), expected, context);
+      }
+    }
     await page.close();
   }
 } finally {
