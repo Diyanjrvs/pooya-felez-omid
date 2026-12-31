@@ -8,7 +8,11 @@ const spec = html.match(/<bdi dir="ltr">([^<]+)<\/bdi>/)[1];
 const controls = { select: { value: 'en' }, bdi: { textContent: spec } };
 const document = { documentElement: {}, querySelector: key => controls[key] ??= {} };
 runInNewContext(readFileSync(new URL('./preview.js', import.meta.url), 'utf8'), { document });
-const submit = () => controls.form.onsubmit({ preventDefault() {} });
+function submit() {
+  const event = new Event('submit', { cancelable: true });
+  controls.form.onsubmit(event);
+  assert.ok(event.defaultPrevented, 'Preview must cancel native form submission');
+}
 for (const qty of [1, 23, 99999, 0, -3, 1.5, 100000, NaN]) {
   controls.input.valueAsNumber = qty;
   controls.input.oninput();
@@ -23,4 +27,12 @@ for (const qty of [1, 23, 99999, 0, -3, 1.5, 100000, NaN]) {
     assert.ok(controls.label.textContent);
   }
 }
-console.log('32 quantity and language combinations passed');
+// Programmatic edits do not fire input. A rejected submit must clear the old quote.
+controls.input.valueAsNumber = 23;
+submit();
+assert.equal(controls.output.textContent, spec + ' × 23');
+controls.input.valueAsNumber = NaN;
+submit();
+assert.equal(controls.output.textContent, '', 'Stale quote after invalid submission');
+
+console.log('32 quantity and language combinations and preview submission checks passed');
