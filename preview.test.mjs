@@ -8,6 +8,22 @@ const spec = html.match(/<bdi dir="ltr">([^<]+)<\/bdi>/)[1];
 const controls = { select: { value: 'en' }, bdi: { textContent: spec } };
 const document = { documentElement: {}, querySelector: key => controls[key] ??= {} };
 runInNewContext(readFileSync(new URL('./preview.js', import.meta.url), 'utf8'), { document });
+// A nonempty label can still belong to the previous language.
+const expectedControls = {
+  en: ['Quantity', 'Preview'],
+  fa: ['تعداد', 'پیش‌نمایش'],
+  ar: ['الكمية', 'معاينة'],
+  ckb: ['ژمارە', 'پێشبینین']
+};
+function checkLanguage(locale) {
+  assert.equal(document.documentElement.lang, locale);
+  assert.equal(document.documentElement.dir, locale === 'en' ? 'ltr' : 'rtl');
+  const [quantity, preview] = expectedControls[locale];
+  assert.equal(controls.label.textContent, quantity, locale + ' quantity label');
+  assert.equal(controls.button.textContent, preview, locale + ' preview button');
+}
+checkLanguage('en');
+
 function submit() {
   const event = new Event('submit', { cancelable: true });
   controls.form.onsubmit(event);
@@ -21,10 +37,8 @@ for (const qty of [1, 23, 99999, 0, -3, 1.5, 100000, NaN]) {
   for (const locale of ['fa', 'ar', 'ckb', 'en']) {
     controls.select.value = locale;
     controls.select.onchange();
-    assert.equal(document.documentElement.lang, locale);
-    assert.equal(document.documentElement.dir, locale === 'en' ? 'ltr' : 'rtl');
+    checkLanguage(locale);
     assert.equal(controls.output.textContent, [1, 23, 99999].includes(qty) ? spec + ' × ' + qty : '');
-    assert.ok(controls.label.textContent);
   }
 }
 // Programmatic edits do not fire input. A rejected submit must clear the old quote.
