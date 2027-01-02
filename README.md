@@ -11,11 +11,11 @@
 
 ## Does the pipe specification survive a language switch?
 
-Enter **23** and preview the quote. Switch to فارسی, العربية or کوردی. The form changes direction while the outside diameter stays before the wall thickness. Change the quantity and the old preview clears.
+In the [hosted lab](https://diyanjrvs.github.io/duora-studio/#quote), enter **23**, preview the quote and switch languages using the selector inside the form. The result shows a localized count and unit. The [standalone example](index.html) in this repository prints the full specification and quantity on one line. The tests below run against that standalone example.
 
 [Browser test](browser.test.mjs) · [Test runs and screenshots](https://github.com/Diyanjrvs/pooya-felez-omid/actions/workflows/checks.yml)
 
-The browser test measures the rendered positions of `60.3` and `3.91` in both the label and the result at 390 and 1440 CSS pixels. It also checks for horizontal overflow. Each successful run saves eight screenshots for 14 days.
+The browser test measures the rendered positions of `60.3` and `3.91` in both the label and the result at 390 and 1440 CSS pixels. It checks for horizontal overflow and submits six inputs with Enter in each language at both widths. Blank, `0`, `1.5` and `100000` must leave the result empty. `1` and `99999` must produce a fresh quote. Each successful run saves eight screenshots for 14 days.
 
 With Chrome and Node.js 22 installed, run the following from the repository root.
 
@@ -92,6 +92,8 @@ Keep [style.css](style.css) and [preview.js](preview.js) beside [index.html](ind
 ### Reproduce the checks
 
 Run `node preview.test.mjs` with Node.js 20+. The [test](preview.test.mjs) runs the page handlers against a minimal document fixture. Eight quantities across four languages give 32 cases, including empty input, fractions and both ends of the permitted range.
+
+The handler tests also verify the initial English labels, the quantity label and preview button after each language switch, and cancellation of native submission. To check for stale results, the test replaces a valid quantity with an invalid one without firing an input event, then submits again.
 
 For a visual check, enter 23, preview the line and switch to Persian. Read the grade, decimal point and multiplication sign in order. Change the quantity and check the old value disappears. The test exercises the handlers only. Text layout needs a browser check.
 
